@@ -1,0 +1,41 @@
+
+# =================================
+# 1. Datenanalyse und Datenverarbeitung
+# =================================
+pandas
+numpy
+
+# =================================
+# 2. Datenvisualisierung
+# =================================
+matplotlib
+seaborn
+plotly
+
+# =================================
+# 3. Statistik und Hypothesentests
+# =================================
+scipy
+statsmodels
+
+# =================================
+# 4. Maschinelles Lernen
+# =================================
+scikit-learn
+joblib
+
+# =================================
+# 5. Jupyter Notebooks
+# =================================
+jupyter
+
+# =================================
+# 6. Streamlit-Anwendung
+# =================================
+streamlit
+
+# =================================
+# 7. Snowflake-Datenbankverbindung
+# =================================
+snowflake-connector-python
+

@@ -1,0 +1,63 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual Environments
+.venv/
+venv/
+env/
+
+# Environment Variables and Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# IDE and Editor
+.vscode/
+.idea/
+
+# Operating System
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
+
+# Data - do not upload sensitive or raw datasets
+data/raw/
+data/private/
+data/external/
+
+# Local model artifacts
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.pth
+
+# Power BI temporary files
+*.pbit
+*.tmp
+
+# AWS credentials
+.aws/
+
+# Snowflake local configuration
+connections.toml
+
+# Build and distribution
+build/
+dist/
+*.egg-info/
