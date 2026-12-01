@@ -1,0 +1,11 @@
+ALTER TASK IF EXISTS NHANES_DB.ORCHESTRATION.T_LOAD_RAW SUSPEND;   -- Änderungen nur im Pause-Zustand
+
+CREATE OR ALTER TASK NHANES_DB.ORCHESTRATION.T_LOAD_RAW
+  WAREHOUSE = NHANES_WH
+  SCHEDULE = 'USING CRON 0 6 * * 1 Europe/Berlin'   -- montags 06:00 Uhr früh
+  USER_TASK_TIMEOUT_MS = 600000                      -- Abbruch nach 10 Minuten
+  SUSPEND_TASK_AFTER_NUM_FAILURES = 3                -- nach 3 Fehlschlägen pausieren
+AS
+  CALL NHANES_DB.ORCHESTRATION.LOAD_RAW();
+
+ALTER TASK NHANES_DB.ORCHESTRATION.T_LOAD_RAW RESUME;   -- Task fortsetzen
