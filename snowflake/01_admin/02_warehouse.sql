@@ -1,3 +1,5 @@
+USE ROLE ACCOUNTADMIN;
+
 -- X-Small, startet pausiert, stoppt nach 60 s Leerlauf.
 CREATE WAREHOUSE IF NOT EXISTS NHANES_WH
   WAREHOUSE_SIZE = XSMALL

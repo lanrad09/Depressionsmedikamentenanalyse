@@ -1,4 +1,5 @@
--- Als ACCOUNTADMIN ausführen
+USE ROLE ACCOUNTADMIN;
+
 -- WICHTIG: IF NOT EXISTS statt CREATE OR REPLACE. Ein Replace erzeugt eine neue
 -- External ID, dann passt die Trust Policy in AWS nicht mehr und der Zugriff bricht ab.
 CREATE STORAGE INTEGRATION IF NOT EXISTS NHANES_S3_INT

@@ -1,3 +1,5 @@
+USE ROLE ACCOUNTADMIN;
+
 -- TRANSIENT: kein Fail-safe. Retention 0: kein Time Travel. = minimaler Speicher (private Demo-Kosten gering halten).
 -- Hinweis: Ein versehentliches DROP ist damit nicht wiederherstellbar.
 -- Die Daten lassen sich aber jederzeit aus S3 + Git neu aufbauen.
