@@ -7,8 +7,8 @@
       "Principal": "*",
       "Action": "s3:*",
       "Resource": [
-        "arn:aws:s3:::nhanes-reduced-raw-<kürzel>",
-        "arn:aws:s3:::nhanes-reduced-raw-<kürzel>/*"
+        "arn:aws:s3:::nhanes-reduced-raw-566294575792-eu-central-1-an",
+        "arn:aws:s3:::nhanes-reduced-raw-566294575792-eu-central-1-an/*"
       ],
       "Condition": { "Bool": { "aws:SecureTransport": "false" } }
     }
