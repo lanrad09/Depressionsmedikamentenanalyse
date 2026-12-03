@@ -1,5 +1,7 @@
+version: 2
+
 sources:
-  - name: raw
+  - name: nhanes_raw
     database: NHANES_DB
     schema: RAW
     tables:

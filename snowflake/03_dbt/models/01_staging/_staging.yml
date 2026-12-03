@@ -1,3 +1,5 @@
+version: 2
+
 models:
 
   # Erhebungsdaten ------------------------------------------------------------
@@ -37,7 +39,10 @@ models:
           - unique
           - not_null
       - name: phq_interessenverlust
-        description: Erste von neun PHQ-9-Fragen (bis phq_suizidgedanken), Zyklen 4-10. Häufigkeit in den letzten 2 Wochen: 0 = gar nicht, 1 = an einzelnen Tagen, 2 = an mehr als der Hälfte der Tage, 3 = fast jeden Tag
+        description: >
+          Erste von neun PHQ-9-Fragen (bis phq_suizidgedanken), Zyklen 4-10.
+          Häufigkeit in den letzten 2 Wochen: 0 = gar nicht, 1 = an einzelnen Tagen,
+          2 = an mehr als der Hälfte der Tage, 3 = fast jeden Tag.
       - name: phq_beeintraechtigung_alltag
         description: Zusatzfrage zum PHQ-9, NICHT Teil des Scores
       - name: gesundheitszustand_subjektiv

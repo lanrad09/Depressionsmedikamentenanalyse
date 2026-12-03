@@ -95,7 +95,6 @@ SELECT
     "tsh"::float                            AS tsh,
     "t3_frei"::float                        AS t3_frei,
     "t4_frei"::float                        AS t4_frei,
-    "t3_gesamt"::float                      AS t3_gesamt,
     "t4_gesamt"::float                      AS t4_gesamt,
 
     -- Herkunft der Zeile

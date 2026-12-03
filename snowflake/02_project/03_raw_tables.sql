@@ -1,3 +1,7 @@
+USE ROLE NHANES_ROLE;
+USE WAREHOUSE NHANES_WH;
+USE SCHEMA NHANES_DB.RAW;
+
 -- Spalten werden einmalig aus den CSV-Kopfzeilen erzeugt.
 -- IF NOT EXISTS: bestehende Tabellen und Daten bleiben erhalten.
 

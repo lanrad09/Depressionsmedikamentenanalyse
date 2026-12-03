@@ -1,3 +1,7 @@
+USE ROLE NHANES_ROLE;
+USE WAREHOUSE NHANES_WH;
+USE SCHEMA NHANES_DB.ORCHESTRATION;
+
 -- Wöchentlicher Komplett-Neuladevorgang aller RAW-Tabellen in EINER Transaktion:
 -- Entweder alle Tabellen sind neu geladen, oder bei einem Fehler bleibt alles beim alten Stand.
 
