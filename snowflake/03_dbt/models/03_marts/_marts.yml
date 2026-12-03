@@ -1,0 +1,93 @@
+version: 2
+
+models:
+
+  # Dimensionen ---------------------------------------------------------------
+
+  - name: DIM_cycle
+    columns:
+      - name: erhebungszyklus
+        data_tests:
+          - unique
+          - not_null
+
+  - name: DIM_person
+    columns:
+      - name: personen_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: DIM_social_status
+    columns:
+      - name: personen_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('DIM_person')
+              field: personen_id
+
+  - name: DIM_health_profile
+    columns:
+      - name: personen_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('DIM_person')
+              field: personen_id
+      - name: phq_schweregrad
+        data_tests:
+          - accepted_values:
+              values: ['Minimal', 'Leicht', 'Mittel', 'Mittelschwer', 'Schwer', 'Unvollständig', 'Nicht erhoben']
+
+  - name: DIM_drug
+    columns:
+      - name: arzneimittel_id
+        data_tests:
+          - unique
+          - not_null
+
+  # Fakten --------------------------------------------------------------------
+
+  - name: FCT_depression_screening
+    columns:
+      - name: personen_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('DIM_person')
+              field: personen_id
+      - name: erhebungszyklus
+        data_tests:
+          - relationships:
+              to: ref('DIM_cycle')
+              field: erhebungszyklus
+
+  - name: FCT_antidepressant_use
+    columns:
+      - name: personen_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('DIM_person')
+              field: personen_id
+      - name: arzneimittel_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('DIM_drug')
+              field: arzneimittel_id
+
+  - name: FCT_measurements
+    description: Körpermaße, Blutdruck-Mittelwerte, ausgewählte Laborwerte und Aktivitätsminuten je Person
+    columns:
+      - name: personen_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('DIM_person')
+              field: personen_id
