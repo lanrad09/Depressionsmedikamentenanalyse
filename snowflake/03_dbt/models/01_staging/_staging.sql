@@ -10,12 +10,16 @@ models:
           - not_null
       - name: alter_jahre
         description: Alter in Jahren, 80 = 80 und älter (in allen Zyklen einheitlich)
+      - name: einkommen_armutsgrenze_ratio
+        description: Familieneinkommen im Verhältnis zur US-Armutsgrenze. Unter 1 = unterhalb der Armutsgrenze, 5 = 5 und mehr
 
   - name: stg_medications
     columns:
       - name: personen_id
         data_tests:
           - not_null
+      - name: grund_icd10_1
+        description: Einnahmegrund als ICD-10-Code, z. B. F32 = depressive Episode. Erst ab Zyklus 8 (2013-2014)
 
   - name: stg_occupation
     columns:
@@ -23,6 +27,8 @@ models:
         data_tests:
           - unique
           - not_null
+      - name: beschaeftigungsstatus
+        description: 1 = arbeitend, 2 = mit Arbeitsplatz, aber nicht bei der Arbeit, 3 = arbeitssuchend, 4 = nicht arbeitend
 
   - name: stg_questionnaire
     columns:
@@ -30,6 +36,14 @@ models:
         data_tests:
           - unique
           - not_null
+      - name: phq_interessenverlust
+        description: Erste von neun PHQ-9-Fragen (bis phq_suizidgedanken), Zyklen 4-10. Häufigkeit in den letzten 2 Wochen: 0 = gar nicht, 1 = an einzelnen Tagen, 2 = an mehr als der Hälfte der Tage, 3 = fast jeden Tag
+      - name: phq_beeintraechtigung_alltag
+        description: Zusatzfrage zum PHQ-9, NICHT Teil des Scores
+      - name: gesundheitszustand_subjektiv
+        description: Selbsteinschätzung, 1 = ausgezeichnet ... 5 = schlecht
+      - name: diabetes
+        description: Ärztlich diagnostiziert. 1 = ja, 2 = nein, 3 = grenzwertig
 
   - name: stg_response
     columns:
