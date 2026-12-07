@@ -37,6 +37,7 @@ temp/
 
 # Data - do not upload sensitive or raw datasets
 data/raw/
+data/processed/
 data/private/
 data/external/
 
