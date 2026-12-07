@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: int_phq9_score
+    columns:
+      - name: personen_id
+        data_tests:
+          - unique
+          - not_null
+      - name: phq_score
+      - name: schweregrad
+        data_tests:
+          - accepted_values:
+              values: ['Minimal', 'Leicht', 'Mittel', 'Mittelschwer', 'Schwer', 'Unvollständig']
+
+  - name: int_antidepressants
+    description: >
+    columns:
+      - name: personen_id
+        data_tests:
+          - not_null
+      - name: grund_depression
+        description: TRUE bei ICD-10 F32 oder F33 als Einnahmegrund. Nur ab Zyklus 8, davor NULL.
+
+  - name: int_physical_activity
+    columns:
+      - name: personen_id
+        data_tests:
+          - unique
+          - not_null
+      - name: aktivitaetsniveau
+        data_tests:
+          - accepted_values:
+              values: ['Inaktiv', 'Unzureichend aktiv', 'Ausreichend aktiv']
+
+  - name: int_blood_pressure
+    columns:
+      - name: personen_id
+        data_tests:
+          - unique
+          - not_null

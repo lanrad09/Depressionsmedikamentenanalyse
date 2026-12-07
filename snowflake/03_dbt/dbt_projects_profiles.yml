@@ -1,0 +1,17 @@
+nhanes:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      role: NHANES_ROLE
+      warehouse: NHANES_WH
+      database: NHANES_DB
+      schema: DEV
+      threads: 8
+    prod:
+      type: snowflake
+      role: NHANES_ROLE
+      warehouse: NHANES_WH
+      database: NHANES_DB
+      schema: ANALYTICS
+      threads: 8
