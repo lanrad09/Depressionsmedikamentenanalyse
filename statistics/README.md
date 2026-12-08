@@ -45,6 +45,7 @@ H7 und H8 testen bewusst dieselbe Gruppierung, einmal über den Score und einmal
 - **Population:** Erwachsene ab 18 Jahren, Erhebungszyklen 2005–2006 bis 2017–2018 (nur in diesen Zyklen wurde der PHQ-9 erhoben)
 - **Fehlende Werte:** Die Antworten „verweigert“ und „weiß nicht“ gelten als fehlend. Der PHQ-Score wird nur gebildet, wenn alle neun Fragen beantwortet sind. Fehlende Werte in einer Gruppierungsvariable schließen eine Person nur aus dem jeweiligen Test aus.
 - **Signifikanzniveau:** α = 0,05
+- **Testverfahren:** Welch-Test und Games-Howell statt klassischem t-Test und Tukey, weil die Gruppen sehr unterschiedlich groß sind (siehe EDA)
 
 ---
 
@@ -58,20 +59,40 @@ H7 und H8 testen bewusst dieselbe Gruppierung, einmal über den Score und einmal
 
 ```
 Depressionsmedikamentenanalyse/
-├── data/raw/                         # gemeinsame Rohdaten aller Teilprojekte
+├── data/raw/                           # gemeinsame Rohdaten aller Teilprojekte
 └── statistics/
     ├── README.md
     ├── requirements.txt
-    ├── data/processed/               # wird von Notebook 01 erzeugt (nicht im Git Repo)
+    ├── data/processed/                 # wird von Notebook 01 erzeugt (nicht im Git Repo)
     ├── notebooks/
-    │   └── 01_datenaufbereitung.ipynb
-    └
+    │   ├── 01_datenaufbereitung.ipynb
+    │   └── 02_eda.ipynb
+    └── figures/                        # Grafiken der Notebooks
 ```
 
 | Notebook             | Inhalt                                                                 |
 |----------------------|------------------------------------------------------------------------|
 | 01_datenaufbereitung | Zusammenführen, Bereinigen, PHQ-Score, Gruppierungsvariablen, Gewichte |
+| 02_eda               | Datenqualität, Gruppengrößen, Verteilung des PHQ-Scores, Stichprobe vs. Bevölkerung |
 | ...                  | ...                                                                    |
+
+---
+
+## Befunde der explorativen Analyse
+
+Die EDA prüft, ob die vorab festgelegten Tests wie geplant durchführbar sind.
+
+**Der PHQ-9-Score ist stark rechtsschief.** Ein Drittel der Befragten hat den Score 0, der Median liegt bei 2. Deshalb werden parametrische und nichtparametrische Tests nebeneinander gerechnet.
+
+![Verteilung des PHQ-9-Scores](figures/02_phq9_verteilung.png)
+
+**Die Gewichtung verändert das Bild deutlich.** In der Stichprobe liegen 22 % unter der Armutsgrenze, in der US-Bevölkerung 14 %. Ältere und Nicht-Erwerbstätige sind ebenfalls überrepräsentiert. Ungewichtet würde man den Anteil mit Depression überschätzen: 8,7 % statt 7,7 %.
+
+![Anteile in Stichprobe und US-Bevölkerung](figures/02_gewichtung_anteile.png)
+
+**Weitere Prüfpunkte:**
+- Alle Gruppen sind groß genug. Die kleinste Gruppe (arbeitssuchend) umfasst 1.339 Personen. Die Gruppen sind aber sehr ungleich groß.
+- Fehlende Werte sind gering, außer beim Einkommen (8,5 %).
 
 ---
 
@@ -81,5 +102,7 @@ Depressionsmedikamentenanalyse/
 ---
 
 ## Limitationen
+
+- **Einkommen:** Bei 8,5 % der Befragten fehlt die Angabe. Wer sein Einkommen nicht angibt, unterscheidet sich möglicherweise von den übrigen Befragten.
 
 ---
