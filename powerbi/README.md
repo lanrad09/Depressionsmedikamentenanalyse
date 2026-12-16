@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Power BI: Daten aus Snowflake laden
 
 ## Voraussetzungen
@@ -33,7 +32,6 @@
 ## Aktualisieren
 
 **Start** --› **Aktualisieren**. Die Daten in Snowflake werden jeden Montag automatisch neu aufgebaut.
-=======
 # Power BI
 
 ## Ziel und Datengrundlage
@@ -50,4 +48,3 @@ Der Power-BI-Bericht ergänzt die Depressionsmedikamenten-Analyse um eine intera
 - **Zeitlicher Verlauf:** Wie haben sich der gewichtete Anteil mit PHQ-9 ab 10, die durchschnittlichen PHQ-9-Werte und die berichtete Antidepressiva-Einnahme über die sieben Erhebungszyklen entwickelt?
 
 Ausgewählte Diagramme stellen gewichtete und ungewichtete Durchschnitte nebeneinander. Auf der Seite **PHQ-9 nach Personengruppen** lässt sich das Vergleichsmerkmal nach Themenbereich auswählen.
->>>>>>> b1d66d4 (Power-BI-Dokumentation hinzugefügt)
